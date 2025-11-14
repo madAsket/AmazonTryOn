@@ -3,12 +3,12 @@
     <header class="popup-header">
       <div>
         <p class="popup-title">TryOn Amazon</p>
-        <p class="popup-subtitle">Gemini Nano Banana · gemini-2.5-flash-image</p>
       </div>
       <span class="status-dot" :class="{ online: photoLoaded }" title="Storage status"></span>
     </header>
 
     <PhotoUploader @photo-loaded="handlePhotoLoaded" />
+    <ApiKeyForm />
 
     <section class="hint-block">
       <p>Как это работает:</p>
@@ -24,6 +24,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import PhotoUploader from './components/PhotoUploader.vue'
+import ApiKeyForm from './components/ApiKeyForm.vue'
 
 const photoLoaded = ref(false)
 

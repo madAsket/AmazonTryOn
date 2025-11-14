@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai'
-import { GEMINI_API_KEY, GEMINI_MODEL } from '../shared/constants'
+import { GEMINI_MODEL } from '../shared/constants'
 import { dataUrlToInlineData, arrayBufferToBase64 } from '../shared/data'
 import type {
   GenerateImagePayload,
@@ -9,9 +9,26 @@ import type {
 import { MessageType } from '../shared/types'
 import { getStorageValue, mergeGenerationResults } from '../shared/storage'
 
-const genAI = new GoogleGenAI({
-  apiKey: GEMINI_API_KEY,
-})
+let cachedApiKey: string | null = null
+let cachedClient: GoogleGenAI | null = null
+
+async function getApiKey() {
+  const settings = (await getStorageValue('settings')) ?? {}
+  const key = settings?.apiKey?.trim()
+  if (!key) {
+    throw new Error('Add your Gemini API key inside the extension popup before generating.')
+  }
+  return key
+}
+
+function ensureClient(apiKey: string) {
+  if (cachedClient && cachedApiKey === apiKey) {
+    return cachedClient
+  }
+  cachedApiKey = apiKey
+  cachedClient = new GoogleGenAI({ apiKey })
+  return cachedClient
+}
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type !== MessageType.GenerateImage) {
@@ -57,10 +74,12 @@ async function handleGeneration(payload: GenerateImagePayload) {
     return { entry: existing[cacheKey], cacheHit: true }
   }
 
+  const apiKey = await getApiKey()
+  const client = ensureClient(apiKey)
   const userImage = dataUrlToInlineData(userPhoto.dataUrl)
   const productImage = await downloadImageAsInline(productImageUrl)
   const prompt = buildPrompt(productTitle)
-  const generated = await requestGemini(prompt, userImage, productImage, imageAspectRatio)
+  const generated = await requestGemini(client, prompt, userImage, productImage, imageAspectRatio)
 
   const entry: GenerationCacheEntry = {
     key: cacheKey,
@@ -93,6 +112,7 @@ async function downloadImageAsInline(url: string) {
 }
 
 async function requestGemini(
+  client: GoogleGenAI,
   prompt: string,
   userImage: { mimeType: string; data: string },
   productImage: { mimeType: string; data: string },
@@ -106,7 +126,7 @@ async function requestGemini(
   if (aspectRatio) {
     config.imageConfig = { aspectRatio }
   }
-  const response = await genAI.models.generateContent({
+  const response = await client.models.generateContent({
     model: GEMINI_MODEL,
     contents: [
       {

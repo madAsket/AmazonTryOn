@@ -86,6 +86,61 @@ body {
   box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
 }
 
+.api-card {
+  margin-top: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
+}
+
+.api-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.api-card__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.api-card__caption {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.api-card__body {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.api-input {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #475569;
+  gap: 6px;
+}
+
+.api-input input {
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.api-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
 .uploader-head {
   display: flex;
   align-items: baseline;
@@ -177,9 +232,10 @@ body {
 .preview {
   position: relative;
   border-radius: 12px;
-  background-size: cover;
-  background-position: center;
   padding-top: 62%;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
 .replace-btn {
@@ -209,6 +265,20 @@ body {
   margin-top: 8px;
   color: #dc2626;
   font-size: 12px;
+}
+
+.api-message {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #0f172a;
+}
+
+.api-message[data-variant='success'] {
+  color: #0f9d58;
+}
+
+.api-message[data-variant='error'] {
+  color: #dc2626;
 }
 
 .sr-only {

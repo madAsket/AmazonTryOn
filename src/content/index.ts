@@ -405,6 +405,7 @@ class TryOnController {
       .tryon-btn {
         width: 34px;
         height: 34px;
+        margin-bottom:5px;
         border-radius: 18px;
         border: 1px solid rgba(255, 255, 255, 0.6);
         background: rgba(5, 5, 5, 0.55);

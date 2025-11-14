@@ -7,6 +7,7 @@ Chrome extension built with Vue 3 + TypeScript + Vite that injects a tiny “Gen
 - **Amazon content script** – activates automatically on any `amazon.*` domain product page, locates the primary gallery image (`.a-dynamic-image/#landingImage`) and adds semi-transparent wand + refresh icon controls plus a status pill.
 - **Gemini integration** – background service worker downloads the pressed image, sends Gemini prompt with both inline references, and swaps the gallery photo once the response arrives. Errors/status progress surface directly on the card.
 - **Caching & toggles** – generated results are stored per `(userPhotoHash + productId + imageUrl)` so the button can instantly flip between original/generated shots or re-run the generation.
+- **Configurable API key** – the popup now contains a secure local-only field where you can paste your Gemini API key (required before triggering generation).
 
 ## Getting Started
 
@@ -24,5 +25,6 @@ The build step outputs everything into `dist/`. Load that folder via `chrome://e
 
 ## Workflow
 1. Click the extension icon and upload a portrait/full-body photo.
-2. Navigate to any Amazon product page (ES/DE/COM/etc). The main gallery image will show the small wand button.
-3. Hit the wand to generate, watch the status badge, and toggle between original/generated or press the refresh icon to force a new render.
+2. Paste your personal Gemini API key in the popup and hit “Сохранить”.
+3. Navigate to any Amazon product page (ES/DE/COM/etc). The main gallery image will show the small wand button.
+4. Hit the wand to generate, watch the status badge, and use the circular arrows button to flip between original/generated renders.

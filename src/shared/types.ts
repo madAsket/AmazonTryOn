@@ -43,4 +43,8 @@ export interface GenerateImageResponse {
 export interface StorageShape {
   userPhoto?: StoredPhoto
   generationResults?: Record<string, GenerationCacheEntry>
+  settings?: ExtensionSettings
+}
+export interface ExtensionSettings {
+  apiKey?: string
 }

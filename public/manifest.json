@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "TryOn Amazon",
+  "description": "Gemini Nano Banana powered try-on previews for Amazon listings.",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://*.amazon.com/*",
+    "https://*.amazon.com.au/*",
+    "https://*.amazon.com.br/*",
+    "https://*.amazon.com.mx/*",
+    "https://*.amazon.ca/*",
+    "https://*.amazon.co.jp/*",
+    "https://*.amazon.co.uk/*",
+    "https://*.amazon.de/*",
+    "https://*.amazon.es/*",
+    "https://*.amazon.fr/*",
+    "https://*.amazon.it/*",
+    "https://*.amazon.in/*",
+    "https://*.amazon.nl/*",
+    "https://*.amazon.pl/*",
+    "https://*.amazon.se/*",
+    "https://*.amazon.ae/*",
+    "https://*.amazon.sa/*",
+    "https://*.amazon.sg/*",
+    "https://*.amazon.com.tr/*",
+    "https://*.amazon.eg/*",
+    "https://*.amazon.be/*",
+    "https://*.m.media-amazon.com/*",
+    "https://*.ssl-images-amazon.com/*",
+    "https://*.amazonaws.com/*",
+    "https://*.akamaihd.net/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.com/*",
+        "https://*.amazon.com.au/*",
+        "https://*.amazon.com.br/*",
+        "https://*.amazon.com.mx/*",
+        "https://*.amazon.ca/*",
+        "https://*.amazon.co.jp/*",
+        "https://*.amazon.co.uk/*",
+        "https://*.amazon.de/*",
+        "https://*.amazon.es/*",
+        "https://*.amazon.fr/*",
+        "https://*.amazon.it/*",
+        "https://*.amazon.in/*",
+        "https://*.amazon.nl/*",
+        "https://*.amazon.pl/*",
+        "https://*.amazon.se/*",
+        "https://*.amazon.ae/*",
+        "https://*.amazon.sa/*",
+        "https://*.amazon.sg/*",
+        "https://*.amazon.com.tr/*",
+        "https://*.amazon.eg/*",
+        "https://*.amazon.be/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "120"
+}
